@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEC Community Hub - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="fas fa-graduation-cap me-2"></i>KEC Community Hub
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard.html">
+                            <i class="fas fa-home me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showMyCommunities()">
+                            <i class="fas fa-users me-1"></i>My Communities
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showProfile()">
+                            <i class="fas fa-user me-1"></i>Profile
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="navbar-nav">
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i>
+                            <span id="userDisplayName">User</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="showProfile()">
+                                <i class="fas fa-user me-2"></i>Profile
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showSettings()">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt me-2"></i>Logout
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-12">
+                <!-- Welcome Section -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card bg-gradient-primary text-white">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col">
+                                        <h2 class="card-title mb-2">Welcome back, <span id="welcomeUserName">Student</span>! 👋</h2>
+                                        <p class="card-text mb-0">Ready to learn and connect with your peers today?</p>
+                                    </div>
+                                    <div class="col-auto d-none d-md-block">
+                                        <i class="fas fa-graduation-cap fa-3x opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-primary shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                            Available Communities
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalCommunities">0</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-users fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-success shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                            Joined Communities
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="joinedCommunities">0</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-info shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                            Messages Sent
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="messagesSent">0</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-comments fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-warning shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                            Questions Posted
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="questionsPosted">0</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-question-circle fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Available Communities -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card shadow mb-4">
+                            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                <h6 class="m-0 font-weight-bold text-primary">
+                                    <i class="fas fa-users me-2"></i>Available Communities
+                                </h6>
+                                <div class="dropdown no-arrow">
+                                    <select class="form-select form-select-sm" id="departmentFilter" onchange="filterCommunities()">
+                                        <option value="">All Departments</option>
+                                        <option value="IT">Information Technology</option>
+                                        <option value="CS">Computer Science</option>
+                                        <option value="EC">Electronics & Communication</option>
+                                        <option value="ME">Mechanical Engineering</option>
+                                        <option value="CE">Civil Engineering</option>
+                                        <option value="EE">Electrical & Electronics</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div id="communitiesContainer">
+                                    <!-- Communities will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="row">
+                    <div class="col-xl-8 col-lg-7">
+                        <div class="card shadow mb-4">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold text-primary">
+                                    <i class="fas fa-clock me-2"></i>Recent Activity
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div id="recentActivity">
+                                    <!-- Recent activities will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-4 col-lg-5">
+                        <div class="card shadow mb-4">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold text-primary">
+                                    <i class="fas fa-star me-2"></i>Popular Communities
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div id="popularCommunities">
+                                    <!-- Popular communities will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Join Community Modal -->
+    <div class="modal fade" id="joinCommunityModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Join Community</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="communityDetails">
+                        <!-- Community details will be populated here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="confirmJoinBtn" onclick="confirmJoinCommunity()">
+                        <i class="fas fa-plus me-2"></i>Join Community
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal fade" id="profileModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">My Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="profileDetails">
+                        <!-- Profile details will be loaded here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="community-data.js"></script>
+    <script>
+        let currentUser = null;
+        let communities = [];
+        let userJoinedCommunities = [];
+        let selectedCommunityId = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            const userData = localStorage.getItem('currentUser');
+            if (!userData) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            currentUser = JSON.parse(userData);
+            
+            // Check if user is admin, redirect to admin panel
+            if (currentUser.role === 'admin') {
+                window.location.href = 'admin-panel.html';
+                return;
+            }
+
+            initializeDashboard();
+        });
+
+        function initializeDashboard() {
+            // Update UI with user information
+            document.getElementById('userDisplayName').textContent = currentUser.name || 'Student';
+            document.getElementById('welcomeUserName').textContent = currentUser.name || 'Student';
+
+            // Load data
+            loadCommunities();
+            loadUserData();
+            updateStats();
+            loadRecentActivity();
+            loadPopularCommunities();
+        }
+
+        function loadCommunities() {
+            communities = JSON.parse(localStorage.getItem('communities') || '[]');
+            userJoinedCommunities = JSON.parse(localStorage.getItem('userCommunities_' + currentUser.email) || '[]');
+            displayCommunities();
+        }
+
+        function displayCommunities() {
+            const container = document.getElementById('communitiesContainer');
+            const filter = document.getElementById('departmentFilter').value;
+            
+            let filteredCommunities = communities;
+            if (filter) {
+                filteredCommunities = communities.filter(community => 
+                    community.courseCode.startsWith(filter)
+                );
+            }
+
+            if (filteredCommunities.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No communities available</h5>
+                        <p class="text-muted">Communities will appear here once they are created by administrators.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const html = filteredCommunities.map(community => {
+                const isJoined = userJoinedCommunities.includes(community.id);
+                const memberCount = JSON.parse(localStorage.getItem('communityMembers_' + community.id) || '[]').length;
+                const messageCount = JSON.parse(localStorage.getItem('communityMessages_' + community.id) || '[]').length;
+                
+                return `
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100 community-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h5 class="card-title">${community.courseCode}</h5>
+                                        <p class="card-text text-muted small">${community.courseName}</p>
+                                    </div>
+                                    <span class="badge bg-primary">${community.department}</span>
+                                </div>
+                                
+                                <div class="community-stats mb-3">
+                                    <small class="text-muted">
+                                        <i class="fas fa-users me-1"></i>${memberCount} members
+                                        <span class="ms-3">
+                                            <i class="fas fa-comments me-1"></i>${messageCount} messages
+                                        </span>
+                                    </small>
+                                </div>
+
+                                <p class="card-text">${community.description}</p>
+                                
+                                <div class="d-grid">
+                                    ${isJoined ? 
+                                        `<a href="community.html?id=${community.id}" class="btn btn-success">
+                                            <i class="fas fa-comments me-2"></i>Open Community
+                                        </a>` :
+                                        `<button class="btn btn-primary" onclick="showJoinModal('${community.id}')">
+                                            <i class="fas fa-plus me-2"></i>Join Community
+                                        </button>`
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `<div class="row">${html}</div>`;
+        }
+
+        function filterCommunities() {
+            displayCommunities();
+        }
+
+        function showJoinModal(communityId) {
+            const community = communities.find(c => c.id === communityId);
+            if (!community) return;
+
+            selectedCommunityId = communityId;
+            
+            const memberCount = JSON.parse(localStorage.getItem('communityMembers_' + communityId) || '[]').length;
+            const messageCount = JSON.parse(localStorage.getItem('communityMessages_' + communityId) || '[]').length;
+
+            document.getElementById('communityDetails').innerHTML = `
+                <div class="text-center mb-4">
+                    <div class="community-icon mb-3">
+                        <i class="fas fa-graduation-cap fa-3x text-primary"></i>
+                    </div>
+                    <h4>${community.courseCode}</h4>
+                    <p class="text-muted">${community.courseName}</p>
+                    <span class="badge bg-primary">${community.department}</span>
+                </div>
+                
+                <div class="row text-center mb-4">
+                    <div class="col-6">
+                        <div class="p-3 border rounded">
+                            <i class="fas fa-users text-primary mb-2"></i>
+                            <h5 class="mb-0">${memberCount}</h5>
+                            <small class="text-muted">Members</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 border rounded">
+                            <i class="fas fa-comments text-success mb-2"></i>
+                            <h5 class="mb-0">${messageCount}</h5>
+                            <small class="text-muted">Messages</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>About this community:</h6>
+                    <p>${community.description}</p>
+                </div>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    By joining this community, you'll be able to participate in discussions, ask questions, and share resources with fellow students.
+                </div>
+            `;
+
+            new bootstrap.Modal(document.getElementById('joinCommunityModal')).show();
+        }
+
+        function confirmJoinCommunity() {
+            if (!selectedCommunityId) return;
+
+            // Add user to community
+            const communityMembers = JSON.parse(localStorage.getItem('communityMembers_' + selectedCommunityId) || '[]');
+            const memberData = {
+                email: currentUser.email,
+                name: currentUser.name,
+                joinedAt: new Date().toISOString()
+            };
+            
+            communityMembers.push(memberData);
+            localStorage.setItem('communityMembers_' + selectedCommunityId, JSON.stringify(communityMembers));
+
+            // Add community to user's joined list
+            userJoinedCommunities.push(selectedCommunityId);
+            localStorage.setItem('userCommunities_' + currentUser.email, JSON.stringify(userJoinedCommunities));
+
+            // Record activity
+            const community = communities.find(c => c.id === selectedCommunityId);
+            recordActivity('join_community', `Joined community: ${community.courseCode}`, currentUser.email);
+
+            // Hide modal and refresh
+            bootstrap.Modal.getInstance(document.getElementById('joinCommunityModal')).hide();
+            loadCommunities();
+            updateStats();
+            
+            // Show success message
+            showToast('Success!', `You've successfully joined ${community.courseCode}`, 'success');
+        }
+
+        function showMyCommunities() {
+            const joinedOnly = communities.filter(c => userJoinedCommunities.includes(c.id));
+            
+            if (joinedOnly.length === 0) {
+                showToast('No Communities', 'You haven\'t joined any communities yet.', 'info');
+                return;
+            }
+
+            // Filter to show only joined communities
+            document.getElementById('departmentFilter').value = '';
+            const container = document.getElementById('communitiesContainer');
+            
+            const html = joinedOnly.map(community => {
+                const memberCount = JSON.parse(localStorage.getItem('communityMembers_' + community.id) || '[]').length;
+                const messageCount = JSON.parse(localStorage.getItem('communityMessages_' + community.id) || '[]').length;
+                
+                return `
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100 community-card border-success">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h5 class="card-title">${community.courseCode}</h5>
+                                        <p class="card-text text-muted small">${community.courseName}</p>
+                                    </div>
+                                    <span class="badge bg-success">Joined</span>
+                                </div>
+                                
+                                <div class="community-stats mb-3">
+                                    <small class="text-muted">
+                                        <i class="fas fa-users me-1"></i>${memberCount} members
+                                        <span class="ms-3">
+                                            <i class="fas fa-comments me-1"></i>${messageCount} messages
+                                        </span>
+                                    </small>
+                                </div>
+
+                                <p class="card-text">${community.description}</p>
+                                
+                                <div class="d-grid">
+                                    <a href="community.html?id=${community.id}" class="btn btn-success">
+                                        <i class="fas fa-comments me-2"></i>Open Community
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle me-2"></i>
+                    Showing your joined communities (${joinedOnly.length})
+                </div>
+                <div class="row">${html}</div>
+            `;
+        }
+
+        function showProfile() {
+            const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            const userDetails = registeredUsers.find(user => user.email === currentUser.email);
+            
+            const profileHtml = `
+                <div class="text-center mb-4">
+                    <div class="profile-avatar mb-3">
+                        <i class="fas fa-user-circle fa-4x text-primary"></i>
+                    </div>
+                    <h4>${currentUser.name}</h4>
+                    <p class="text-muted">${currentUser.email}</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-sm-6 mb-3">
+                        <label class="form-label text-muted">Department:</label>
+                        <p class="fw-bold">${userDetails?.department || 'Not specified'}</p>
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                        <label class="form-label text-muted">Year:</label>
+                        <p class="fw-bold">${userDetails?.year ? `${userDetails.year} Year` : 'Not specified'}</p>
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                        <label class="form-label text-muted">Roll Number:</label>
+                        <p class="fw-bold">${userDetails?.rollNumber || 'Not specified'}</p>
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                        <label class="form-label text-muted">Member Since:</label>
+                        <p class="fw-bold">${new Date(currentUser.joinedAt).toLocaleDateString()}</p>
+                    </div>
+                </div>
+                
+                <div class="row text-center mt-4">
+                    <div class="col-4">
+                        <div class="p-3 border rounded">
+                            <h5 class="text-primary">${userJoinedCommunities.length}</h5>
+                            <small class="text-muted">Communities</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 border rounded">
+                            <h5 class="text-success">${getUserMessageCount()}</h5>
+                            <small class="text-muted">Messages</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 border rounded">
+                            <h5 class="text-info">${getUserQuestionCount()}</h5>
+                            <small class="text-muted">Questions</small>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('profileDetails').innerHTML = profileHtml;
+            new bootstrap.Modal(document.getElementById('profileModal')).show();
+        }
+
+        function loadUserData() {
+            // This function can be expanded to load user-specific data
+        }
+
+        function updateStats() {
+            document.getElementById('totalCommunities').textContent = communities.length;
+            document.getElementById('joinedCommunities').textContent = userJoinedCommunities.length;
+            document.getElementById('messagesSent').textContent = getUserMessageCount();
+            document.getElementById('questionsPosted').textContent = getUserQuestionCount();
+        }
+
+        function getUserMessageCount() {
+            let count = 0;
+            userJoinedCommunities.forEach(communityId => {
+                const messages = JSON.parse(localStorage.getItem('communityMessages_' + communityId) || '[]');
+                count += messages.filter(msg => msg.senderEmail === currentUser.email).length;
+            });
+            return count;
+        }
+
+        function getUserQuestionCount() {
+            let count = 0;
+            userJoinedCommunities.forEach(communityId => {
+                const messages = JSON.parse(localStorage.getItem('communityMessages_' + communityId) || '[]');
+                count += messages.filter(msg => 
+                    msg.senderEmail === currentUser.email && 
+                    msg.type === 'question'
+                ).length;
+            });
+            return count;
+        }
+
+        function loadRecentActivity() {
+            const activities = JSON.parse(localStorage.getItem('userActivities') || '[]');
+            const userActivities = activities
+                .filter(activity => activity.userEmail === currentUser.email)
+                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+                .slice(0, 5);
+
+            const container = document.getElementById('recentActivity');
+            
+            if (userActivities.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-3">
+                        <i class="fas fa-clock fa-2x text-muted mb-3"></i>
+                        <p class="text-muted">No recent activity</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const html = userActivities.map(activity => {
+                const date = new Date(activity.timestamp);
+                return `
+                    <div class="d-flex align-items-center py-2 border-bottom">
+                        <div class="me-3">
+                            <i class="fas fa-${getActivityIcon(activity.action)} text-primary"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <p class="mb-1">${activity.description}</p>
+                            <small class="text-muted">${formatTimeAgo(date)}</small>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = html;
+        }
+
+        function loadPopularCommunities() {
+            const popularCommunities = communities
+                .map(community => {
+                    const memberCount = JSON.parse(localStorage.getItem('communityMembers_' + community.id) || '[]').length;
+                    const messageCount = JSON.parse(localStorage.getItem('communityMessages_' + community.id) || '[]').length;
+                    return { ...community, memberCount, messageCount, score: memberCount * 2 + messageCount };
+                })
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 5);
+
+            const container = document.getElementById('popularCommunities');
+            
+            if (popularCommunities.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-3">
+                        <i class="fas fa-star fa-2x text-muted mb-3"></i>
+                        <p class="text-muted">No communities yet</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const html = popularCommunities.map((community, index) => {
+                const isJoined = userJoinedCommunities.includes(community.id);
+                return `
+                    <div class="d-flex align-items-center py-2 ${index < popularCommunities.length - 1 ? 'border-bottom' : ''}">
+                        <div class="me-3">
+                            <span class="badge bg-primary">${index + 1}</span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1">${community.courseCode}</h6>
+                            <small class="text-muted">
+                                ${community.memberCount} members • ${community.messageCount} messages
+                            </small>
+                        </div>
+                        <div>
+                            ${isJoined ? 
+                                '<i class="fas fa-check-circle text-success"></i>' :
+                                `<button class="btn btn-sm btn-outline-primary" onclick="showJoinModal('${community.id}')">Join</button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = html;
+        }
+
+        function getActivityIcon(action) {
+            const icons = {
+                'login': 'sign-in-alt',
+                'logout': 'sign-out-alt',
+                'join_community': 'plus-circle',
+                'send_message': 'comment',
+                'post_question': 'question-circle',
+                'upload_image': 'image'
+            };
+            return icons[action] || 'activity';
+        }
+
+        function formatTimeAgo(date) {
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / (1000 * 60));
+            const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins}m ago`;
+            if (diffHours < 24) return `${diffHours}h ago`;
+            if (diffDays < 7) return `${diffDays}d ago`;
+            return date.toLocaleDateString();
+        }
+
+        function recordActivity(action, description, userEmail) {
+            const activities = JSON.parse(localStorage.getItem('userActivities') || '[]');
+            activities.push({
+                id: Date.now(),
+                action: action,
+                description: description,
+                timestamp: new Date().toISOString(),
+                userEmail: userEmail
+            });
+            
+            // Keep only last 100 activities
+            if (activities.length > 100) {
+                activities.splice(0, activities.length - 100);
+            }
+            
+            localStorage.setItem('userActivities', JSON.stringify(activities));
+        }
+
+        function showToast(title, message, type = 'info') {
+            // Simple toast implementation
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            toast.style.cssText = 'top: 20px; right: 20px; z-index: 1060; min-width: 300px;';
+            toast.innerHTML = `
+                <strong>${title}</strong> ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.parentNode.removeChild(toast);
+                }
+            }, 5000);
+        }
+
+        function logout() {
+            // Record logout activity
+            recordActivity('logout', 'User logged out', currentUser.email);
+            
+            // Clear current user session
+            localStorage.removeItem('currentUser');
+            
+            // Redirect to login page
+            window.location.href = 'index.html';
+        }
+
+        function showSettings() {
+            showToast('Settings', 'Settings panel coming soon!', 'info');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEC Community Hub - Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="admin-panel.html">
+                <i class="fas fa-shield-alt me-2"></i>KEC Admin Panel
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#dashboard" onclick="showSection('dashboard')">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#communities" onclick="showSection('communities')">
+                            <i class="fas fa-users me-1"></i>Communities
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#users" onclick="showSection('users')">
+                            <i class="fas fa-user-friends me-1"></i>Users
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#activities" onclick="showSection('activities')">
+                            <i class="fas fa-history me-1"></i>Activities
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="navbar-nav">
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-shield me-1"></i>Administrator
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="showAdminProfile()">
+                                <i class="fas fa-user me-2"></i>Profile
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showSystemSettings()">
+                                <i class="fas fa-cogs me-2"></i>System Settings
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt me-2"></i>Logout
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <!-- Dashboard Section -->
+        <div id="dashboardSection">
+            <!-- Welcome Card -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col">
+                                    <h2 class="card-title mb-2">Administrator Dashboard 🛡️</h2>
+                                    <p class="card-text mb-0">Manage communities, users, and monitor platform activity</p>
+                                </div>
+                                <div class="col-auto d-none d-md-block">
+                                    <i class="fas fa-shield-alt fa-3x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row mb-4">
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-start border-4 border-primary shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row g-0 align-items-center">
+                                <div class="col me-2">
+                                    <div class="small fw-semibold text-primary text-uppercase mb-1">
+                                        Total Communities
+                                    </div>
+                                    <div class="h5 mb-0 fw-bold text-dark" id="totalCommunitiesCount">0</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-users fa-2x text-secondary opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-start border-4 border-success shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row g-0 align-items-center">
+                                <div class="col me-2">
+                                    <div class="small fw-semibold text-success text-uppercase mb-1">
+                                        Registered Users
+                                    </div>
+                                    <div class="h5 mb-0 fw-bold text-dark" id="totalUsersCount">0</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-user-friends fa-2x text-secondary opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-start border-4 border-info shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row g-0 align-items-center">
+                                <div class="col me-2">
+                                    <div class="small fw-semibold text-info text-uppercase mb-1">
+                                        Total Messages
+                                    </div>
+                                    <div class="h5 mb-0 fw-bold text-dark" id="totalMessagesCount">0</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-comments fa-2x text-secondary opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-start border-4 border-warning shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row g-0 align-items-center">
+                                <div class="col me-2">
+                                    <div class="small fw-semibold text-warning text-uppercase mb-1">
+                                        Active Today
+                                    </div>
+                                    <div class="h5 mb-0 fw-bold text-dark" id="activeTodayCount">0</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-clock fa-2x text-secondary opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card shadow">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 fw-bold text-primary">
+                                <i class="fas fa-bolt me-2"></i>Quick Actions
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-md-3 mb-3">
+                                    <button class="btn btn-primary btn-lg w-100" onclick="showCreateCommunityModal()">
+                                        <i class="fas fa-plus-circle fa-2x mb-2"></i><br>
+                                        Create Community
+                                    </button>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <button class="btn btn-success btn-lg w-100" onclick="showSection('users')">
+                                        <i class="fas fa-users fa-2x mb-2"></i><br>
+                                        Manage Users
+                                    </button>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <button class="btn btn-info btn-lg w-100" onclick="showSection('activities')">
+                                        <i class="fas fa-chart-line fa-2x mb-2"></i><br>
+                                        View Analytics
+                                    </button>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <button class="btn btn-warning btn-lg w-100" onclick="exportData()">
+                                        <i class="fas fa-download fa-2x mb-2"></i><br>
+                                        Export Data
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="row">
+                <div class="col-xl-8 col-lg-7">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 fw-bold text-primary">
+                                <i class="fas fa-history me-2"></i>Recent Platform Activity
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="recentActivityList">
+                                <!-- Recent activities will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 col-lg-5">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 fw-bold text-primary">
+                                <i class="fas fa-fire me-2"></i>Most Active Communities
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="activeCommunities">
+                                <!-- Active communities will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Communities Section -->
+        <div id="communitiesSection" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-users me-2"></i>Community Management</h2>
+                <button class="btn btn-primary" onclick="showCreateCommunityModal()">
+                    <i class="fas fa-plus me-2"></i>Create New Community
+                </button>
+            </div>
+
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="communitiesTable">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Name</th>
+                                    <th>Department</th>
+                                    <th>Members</th>
+                                    <th>Messages</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="communitiesTableBody">
+                                <!-- Communities will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Section -->
+        <div id="usersSection" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-user-friends me-2"></i>User Management</h2>
+            </div>
+
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="usersTable">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Department</th>
+                                    <th>Year</th>
+                                    <th>Communities</th>
+                                    <th>Messages</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- Users will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activities Section -->
+        <div id="activitiesSection" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-history me-2"></i>System Activities</h2>
+                <div>
+                    <button class="btn btn-outline-primary" onclick="clearActivities()">
+                        <i class="fas fa-trash me-2"></i>Clear Activities
+                    </button>
+                </div>
+            </div>
+
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="activitiesTable">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Description</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activitiesTableBody">
+                                <!-- Activities will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Community Modal -->
+    <div class="modal fade" id="createCommunityModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create New Community</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="createCommunityForm">
+                        <div class="mb-3">
+                            <label for="courseCode" class="form-label">Course Code</label>
+                            <input type="text" class="form-control" id="courseCode" required 
+                                   placeholder="e.g., IT3401, CS3351" pattern="[A-Z]{2}[0-9]{4}">
+                            <div class="form-text">Format: Two letters followed by four digits (e.g., IT3401)</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="courseName" class="form-label">Course Name</label>
+                            <input type="text" class="form-control" id="courseName" required 
+                                   placeholder="e.g., Database Management Systems">
+                        </div>
+                        <div class="mb-3">
+                            <label for="department" class="form-label">Department</label>
+                            <select class="form-select" id="department" required>
+                                <option value="">Select Department</option>
+                                <option value="IT">Information Technology</option>
+                                <option value="CS">Computer Science Engineering</option>
+                                <option value="EC">Electronics & Communication</option>
+                                <option value="ME">Mechanical Engineering</option>
+                                <option value="CE">Civil Engineering</option>
+                                <option value="EE">Electrical & Electronics</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="communityDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="communityDescription" rows="3" required
+                                      placeholder="Brief description of the community purpose and guidelines"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="createCommunity()">
+                        <i class="fas fa-plus me-2"></i>Create Community
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirm Delete</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="deleteConfirmMessage">Are you sure you want to delete this item?</p>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        This action cannot be undone.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                        <i class="fas fa-trash me-2"></i>Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentUser = null;
+        let communities = [];
+        let users = [];
+        let activities = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication and admin role
+            const userData = localStorage.getItem('currentUser');
+            if (!userData) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            currentUser = JSON.parse(userData);
+            
+            if (currentUser.role !== 'admin') {
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            initializeAdminPanel();
+        });
+
+        function initializeAdminPanel() {
+            loadAllData();
+            updateDashboardStats();
+            loadRecentActivities();
+            loadActiveCommunities();
+            
+            // Set up auto-refresh
+            setInterval(() => {
+                loadAllData();
+                updateDashboardStats();
+                loadRecentActivities();
+                loadActiveCommunities();
+            }, 30000);
+        }
+
+        function loadAllData() {
+            communities = JSON.parse(localStorage.getItem('communities') || '[]');
+            users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            activities = JSON.parse(localStorage.getItem('userActivities') || '[]');
+        }
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.getElementById('dashboardSection').style.display = 'none';
+            document.getElementById('communitiesSection').style.display = 'none';
+            document.getElementById('usersSection').style.display = 'none';
+            document.getElementById('activitiesSection').style.display = 'none';
+
+            // Show selected section
+            document.getElementById(sectionName + 'Section').style.display = 'block';
+
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Load section data
+            if (sectionName === 'communities') {
+                loadCommunitiesTable();
+            } else if (sectionName === 'users') {
+                loadUsersTable();
+            } else if (sectionName === 'activities') {
+                loadActivitiesTable();
+            }
+        }
+
+        function updateDashboardStats() {
+            document.getElementById('totalCommunitiesCount').textContent = communities.length;
+            document.getElementById('totalUsersCount').textContent = users.length;
+            
+            // Count total messages
+            let totalMessages = 0;
+            communities.forEach(community => {
+                const messages = JSON.parse(localStorage.getItem('communityMessages_' + community.id) || '[]');
+                totalMessages += messages.length;
+            });
+            document.getElementById('totalMessagesCount').textContent = totalMessages;
+
+            // Count active today
+            const today = new Date().toDateString();
+            const activeToday = activities.filter(activity => 
+                new Date(activity.timestamp).toDateString() === today
+            ).length;
+            document.getElementById('activeTodayCount').textContent = activeToday;
+        }
+
+        function loadRecentActivities() {
+            const recentActivities = activities
+                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+                .slice(0, 10);
+
+            const container = document.getElementById('recentActivityList');
+            
+            if (recentActivities.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-3">
+                        <i class="fas fa-history fa-2x text-muted mb-3"></i>
+                        <p class="text-muted">No recent activities</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const html = recentActivities.map(activity => {
+                const date = new Date(activity.timestamp);
+                return `
+                    <div class="d-flex align-items-center py-2 border-bottom">
+                        <div class="me-3">
+                            <i class="fas fa-${getActivityIcon(activity.action)} text-primary"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <p class="mb-1">${activity.description}</p>
+                            <small class="text-muted">${activity.userEmail} • ${formatTimeAgo(date)}</small>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = html;
+        }
+
+        function loadActiveCommunities() {
+            const activeCommunities = communities.map(community => {
+                const memberCount = JSON.parse(localStorage.getItem('communityMembers_' + community.id) || '[]').length;
+                const messageCount = JSON.parse(localStorage.getItem('communityMessages_' + community.id) || '[]').length;
+                return { ...community, memberCount, messageCount, score: memberCount * 2 + messageCount };
+            })
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 5);
+
+            const container = document.getElementById('activeCommunities');
+            
+            if (activeCommunities.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-3">
+                        <i class="fas fa-users fa-2x text-muted mb-3"></i>
+                        <p class="text-muted">No communities yet</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const html = activeCommunities.map((community, index) => `
+                <div class="d-flex align-items-center py-2 ${index < activeCommunities.length - 1 ? 'border-bottom' : ''}">
+                    <div class="me-3">
+                        <span class="badge bg-primary">${index + 1}</span>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1">${community.courseCode}</h6>
+                        <small class="text-muted">
+                            ${community.memberCount} members • ${community.messageCount} messages
+                        </small>
+                    </div>
+                    <div>
+                        <a href="community.html?id=${community.id}" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = html;
+        }
+
+        function loadCommunitiesTable() {
+            const tbody = document.getElementById('communitiesTableBody');
+            
+            if (communities.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            <i class="fas fa-users fa-3x text-muted mb-3"></i><br>
+                            No communities created yet.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const html = communities.map(community => {
+                const memberCount = JSON.parse(localStorage.getItem('communityMembers_' + community.id) || '[]').length;
+                const messageCount = JSON.parse(localStorage.getItem('communityMessages_' + community.id) || '[]').length;
+                const createdDate = new Date(community.createdAt || Date.now());
+
+                return `
+                    <tr>
+                        <td><strong>${community.courseCode}</strong></td>
+                        <td>${community.courseName}</td>
+                        <td><span class="badge bg-primary">${community.department}</span></td>
+                        <td>${memberCount}</td>
+                        <td>${messageCount}</td>
+                        <td>${createdDate.toLocaleDateString()}</td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a href="community.html?id=${community.id}" class="btn btn-sm btn-outline-info" title="View">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteCommunity('${community.id}')" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            tbody.innerHTML = html;
+        }
+
+        function loadUsersTable() {
+            const tbody = document.getElementById('usersTableBody');
+            
+            if (users.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="text-center py-4">
+                            <i class="fas fa-user-friends fa-3x text-muted mb-3"></i><br>
+                            No users registered yet.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const html = users.map(user => {
+                // Count user's communities
+                const userCommunities = JSON.parse(localStorage.getItem('userCommunities_' + user.email) || '[]').length;
+                
+                // Count user's messages
+                let userMessages = 0;
+                communities.forEach(community => {
+                    const messages = JSON.parse(localStorage.getItem('communityMessages_' + community.id) || '[]');
+                    userMessages += messages.filter(msg => msg.senderEmail === user.email).length;
+                });
+
+                const joinedDate = new Date(user.createdAt || Date.now());
+
+                return `
+                    <tr>
+                        <td><strong>${user.firstName} ${user.lastName}</strong></td>
+                        <td>${user.email}</td>
+                        <td><span class="badge bg-secondary">${user.department || 'N/A'}</span></td>
+                        <td>${user.year ? `Year ${user.year}` : 'N/A'}</td>
+                        <td>${userCommunities}</td>
+                        <td>${userMessages}</td>
+                        <td>${joinedDate.toLocaleDateString()}</td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteUser('${user.email}')" title="Delete User">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            tbody.innerHTML = html;
+        }
+
+        function loadActivitiesTable() {
+            const tbody = document.getElementById('activitiesTableBody');
+            
+            if (activities.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="text-center py-4">
+                            <i class="fas fa-history fa-3x text-muted mb-3"></i><br>
+                            No activities recorded yet.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const sortedActivities = activities
+                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+                .slice(0, 100); // Show only last 100 activities
+
+            const html = sortedActivities.map(activity => {
+                const date = new Date(activity.timestamp);
+                return `
+                    <tr>
+                        <td>${activity.userEmail}</td>
+                        <td>
+                            <i class="fas fa-${getActivityIcon(activity.action)} me-2"></i>
+                            ${activity.action.replace('_', ' ').toUpperCase()}
+                        </td>
+                        <td>${activity.description}</td>
+                        <td>${date.toLocaleString()}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            tbody.innerHTML = html;
+        }
+
+        function showCreateCommunityModal() {
+            new bootstrap.Modal(document.getElementById('createCommunityModal')).show();
+        }
+
+        function createCommunity() {
+            const courseCode = document.getElementById('courseCode').value.trim().toUpperCase();
+            const courseName = document.getElementById('courseName').value.trim();
+            const department = document.getElementById('department').value;
+            const description = document.getElementById('communityDescription').value.trim();
+
+            // Validation
+            if (!courseCode || !courseName || !department || !description) {
+                showToast('Error', 'Please fill in all fields', 'danger');
+                return;
+            }
+
+            // Check if community already exists
+            if (communities.some(c => c.courseCode === courseCode)) {
+                showToast('Error', 'A community with this course code already exists', 'danger');
+                return;
+            }
+
+            // Create community
+            const newCommunity = {
+                id: Date.now().toString(),
+                courseCode: courseCode,
+                courseName: courseName,
+                department: department,
+                description: description,
+                createdAt: new Date().toISOString(),
+                createdBy: currentUser.email
+            };
+
+            communities.push(newCommunity);
+            localStorage.setItem('communities', JSON.stringify(communities));
+
+            // Initialize empty members and messages
+            localStorage.setItem('communityMembers_' + newCommunity.id, JSON.stringify([]));
+            localStorage.setItem('communityMessages_' + newCommunity.id, JSON.stringify([]));
+
+            // Record activity
+            recordActivity('create_community', `Created community: ${courseCode} - ${courseName}`, currentUser.email);
+
+            // Reset form and hide modal
+            document.getElementById('createCommunityForm').reset();
+            bootstrap.Modal.getInstance(document.getElementById('createCommunityModal')).hide();
+
+            // Refresh data
+            loadAllData();
+            updateDashboardStats();
+            
+            if (document.getElementById('communitiesSection').style.display !== 'none') {
+                loadCommunitiesTable();
+            }
+
+            showToast('Success', `Community "${courseCode}" created successfully!`, 'success');
+        }
+
+        function deleteCommunity(communityId) {
+            const community = communities.find(c => c.id === communityId);
+            if (!community) return;
+
+            document.getElementById('deleteConfirmMessage').textContent = 
+                `Are you sure you want to delete the community "${community.courseCode}"? This will remove all members and messages.`;
+
+            const modal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+            modal.show();
+
+            document.getElementById('confirmDeleteBtn').onclick = function() {
+                // Remove community
+                communities = communities.filter(c => c.id !== communityId);
+                localStorage.setItem('communities', JSON.stringify(communities));
+
+                // Remove community data
+                localStorage.removeItem('communityMembers_' + communityId);
+                localStorage.removeItem('communityMessages_' + communityId);
+
+                // Remove from all users' joined lists
+                users.forEach(user => {
+                    const userCommunities = JSON.parse(localStorage.getItem('userCommunities_' + user.email) || '[]');
+                    const updatedCommunities = userCommunities.filter(id => id !== communityId);
+                    localStorage.setItem('userCommunities_' + user.email, JSON.stringify(updatedCommunities));
+                });
+
+                // Record activity
+                recordActivity('delete_community', `Deleted community: ${community.courseCode}`, currentUser.email);
+
+                modal.hide();
+                loadAllData();
+                updateDashboardStats();
+                loadCommunitiesTable();
+
+                showToast('Success', `Community "${community.courseCode}" deleted successfully!`, 'warning');
+            };
+        }
+
+        function deleteUser(userEmail) {
+            const user = users.find(u => u.email === userEmail);
+            if (!user) return;
+
+            document.getElementById('deleteConfirmMessage').textContent = 
+                `Are you sure you want to delete the user "${user.firstName} ${user.lastName}" (${userEmail})?`;
+
+            const modal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+            modal.show();
+
+            document.getElementById('confirmDeleteBtn').onclick = function() {
+                // Remove user
+                users = users.filter(u => u.email !== userEmail);
+                localStorage.setItem('registeredUsers', JSON.stringify(users));
+
+                // Remove user from all communities
+                communities.forEach(community => {
+                    const members = JSON.parse(localStorage.getItem('communityMembers_' + community.id) || '[]');
+                    const updatedMembers = members.filter(m => m.email !== userEmail);
+                    localStorage.setItem('communityMembers_' + community.id, JSON.stringify(updatedMembers));
+                });
+
+                // Remove user's community list
+                localStorage.removeItem('userCommunities_' + userEmail);
+
+                // Record activity
+                recordActivity('delete_user', `Deleted user: ${userEmail}`, currentUser.email);
+
+                modal.hide();
+                loadAllData();
+                updateDashboardStats();
+                loadUsersTable();
+
+                showToast('Success', `User "${userEmail}" deleted successfully!`, 'warning');
+            };
+        }
+
+        function clearActivities() {
+            if (!confirm('Are you sure you want to clear all activity logs?')) {
+                return;
+            }
+
+            localStorage.setItem('userActivities', JSON.stringify([]));
+            activities = [];
+            loadActivitiesTable();
+            updateDashboardStats();
+
+            showToast('Success', 'All activities cleared!', 'info');
+        }
+
+        function exportData() {
+            const data = {
+                communities: communities,
+                users: users.map(user => ({ ...user, password: undefined })), // Remove passwords
+                activities: activities,
+                exportDate: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `kec-community-data-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            
+            URL.revokeObjectURL(url);
+            showToast('Success', 'Data exported successfully!', 'success');
+        }
+
+        function getActivityIcon(action) {
+            const icons = {
+                'login': 'sign-in-alt',
+                'logout': 'sign-out-alt',
+                'signup': 'user-plus',
+                'join_community': 'plus-circle',
+                'leave_community': 'minus-circle',
+                'send_message': 'comment',
+                'delete_message': 'trash',
+                'create_community': 'plus-square',
+                'delete_community': 'trash-alt',
+                'delete_user': 'user-times',
+                'remove_member': 'user-minus'
+            };
+            return icons[action] || 'info-circle';
+        }
+
+        function formatTimeAgo(date) {
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / (1000 * 60));
+            const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins}m ago`;
+            if (diffHours < 24) return `${diffHours}h ago`;
+            if (diffDays < 7) return `${diffDays}d ago`;
+            return date.toLocaleDateString();
+        }
+
+        function recordActivity(action, description, userEmail) {
+            const activities = JSON.parse(localStorage.getItem('userActivities') || '[]');
+            activities.push({
+                id: Date.now(),
+                action: action,
+                description: description,
+                timestamp: new Date().toISOString(),
+                userEmail: userEmail
+            });
+            
+            // Keep only last 100 activities
+            if (activities.length > 100) {
+                activities.splice(0, activities.length - 100);
+            }
+            
+            localStorage.setItem('userActivities', JSON.stringify(activities));
+        }
+
+        function showToast(title, message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            toast.style.cssText = 'top: 20px; right: 20px; z-index: 1060; min-width: 300px;';
+            toast.innerHTML = `
+                <strong>${title}</strong> ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.parentNode.removeChild(toast);
+                }
+            }, 5000);
+        }
+
+        function logout() {
+            // Record logout activity
+            recordActivity('logout', 'Administrator logged out', currentUser.email);
+            
+            // Clear current user session
+            localStorage.removeItem('currentUser');
+            
+            // Redirect to login page
+            window.location.href = 'index.html';
+        }
+
+        // Placeholder functions for future features
+        function showAdminProfile() {
+            showToast('Profile', 'Administrator profile view coming soon!', 'info');
+        }
+
+        function showSystemSettings() {
+            showToast('Settings', 'System settings panel coming soon!', 'info');
+        }
+    </script>
+</body>
+</html>
